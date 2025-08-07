@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tower Defense</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f14;
+      color: #e8e8f0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      height: 100%;
+    }
+
+    #app {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    canvas {
+      background: #10141a;
+      border: 1px solid #2a2f3a;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.4);
+      image-rendering: pixelated;
+    }
+
+    .hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      background: rgba(20, 24, 32, 0.7);
+      border: 1px solid #2a2f3a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .skills {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .skill-btn {
+      background: #1b2533;
+      color: #cbd4e1;
+      border: 1px solid #2e3a4b;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      min-width: 80px;
+    }
+
+    .skill-btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hud">
+    <div>Base HP: <span id="hud-hp">100</span></div>
+    <div>Level: <span id="hud-lv">1</span> | Wave: <span id="hud-wave">1</span></div>
+    <div>Enemies: <span id="hud-enemies">0</span></div>
+  </div>
+  <div id="app">
+    <canvas id="game" width="900" height="600"></canvas>
+  </div>
+  <div class="skills">
+    <button class="skill-btn" id="skill-auto">AutoAttack</button>
+    <button class="skill-btn" id="skill-bomb" disabled>Bomb</button>
+    <button class="skill-btn" id="skill-chain" disabled>Chain</button>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
